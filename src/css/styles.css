@@ -439,17 +439,24 @@ body {
 }
 
 .notif-btn {
-    width: 42px;
-    height: 42px;
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 12px;
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    border: none;
+    border: 1px solid rgba(255, 255, 255, 0.1);
     color: white;
-    transition: background 0.15s;
+    transition: background 0.15s, border-color 0.15s, transform 0.15s;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.notif-btn:active {
+    transform: scale(0.92);
+    background: rgba(255, 255, 255, 0.12);
 }
 
 /* QX Score card */
@@ -1920,19 +1927,20 @@ body {
 .feed-badge svg { vertical-align: middle; }
 
 /* Notif dot on bell */
-.notif-btn {
-    position: relative;
-}
-
 .notif-dot {
     position: absolute;
-    top: 8px;
-    right: 8px;
-    width: 8px;
-    height: 8px;
-    background: var(--red);
+    top: 7px;
+    right: 7px;
+    width: 9px;
+    height: 9px;
+    background: var(--orange);
     border-radius: 50%;
-    border: 2px solid var(--black);
+    animation: notif-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes notif-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 165, 0, 0.7); }
+    50%       { box-shadow: 0 0 0 5px rgba(255, 165, 0, 0); }
 }
 
 /* ════════════════════════
