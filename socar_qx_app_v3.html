@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="ka">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>SOCAR QX App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- App styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- ══════════════════════════════════════
+     SVG SPRITE — reusable icon defs
+     ══════════════════════════════════════ -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+        <!-- flame -->
+        <symbol id="ic-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8.5 14.5A2.5 2.5 0 0 0 11 17c1.38 0 2.5-1.12 2.5-2.5 0-1.7-2-4-2.5-5.5-.5 1.5-2.5 3.8-2.5 5.5z" />
+            <path d="M12 2c0 6-6 9-6 14a6 6 0 0 0 12 0c0-5-6-8-6-14z" />
+        </symbol>
+        <!-- home -->
+        <symbol id="ic-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+        </symbol>
+        <!-- map-pin -->
+        <symbol id="ic-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+        </symbol>
+        <!-- camera -->
+        <symbol id="ic-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+            <circle cx="12" cy="13" r="4" />
+        </symbol>
+        <!-- trophy -->
+        <symbol id="ic-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="8 21 12 17 16 21" />
+            <line x1="12" y1="17" x2="12" y2="11" />
+            <path d="M7 4H4v7a5 5 0 0 0 5 5h6a5 5 0 0 0 5-5V4h-3" />
+            <line x1="7" y1="4" x2="17" y2="4" />
+        </symbol>
+        <!-- share -->
+        <symbol id="ic-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3" />
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="19" r="3" />
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+        </symbol>
+        <!-- bell -->
+        <symbol id="ic-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+        </symbol>
+        <!-- fuel-pump (gas station) -->
+        <symbol id="ic-fuel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 22V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v18" />
+            <path d="M2 22h16" />
+            <path d="M14 8h2a2 2 0 0 1 2 2v3a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V9a2 2 0 0 0-.59-1.41L18 4" />
+            <path d="M10 6H8" />
+        </symbol>
+        <!-- star -->
+        <symbol id="ic-star" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </symbol>
+        <!-- star-filled -->
+        <symbol id="ic-star-fill" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+            <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </symbol>
+        <!-- check-circle -->
+        <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+        </symbol>
+        <!-- thermometer -->
+        <symbol id="ic-thermo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26A4.5 4.5 0 1 0 14 14.76z" />
+        </symbol>
+        <!-- flask/lab -->
+        <symbol id="ic-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3h6" />
+            <path d="M10 3v7l-5 10h14L14 10V3" />
+        </symbol>
+        <!-- shield check / certified -->
+        <symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <polyline points="9 12 11 14 15 10" />
+        </symbol>
+        <!-- clock -->
+        <symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+        </symbol>
+        <!-- person/user -->
+        <symbol id="ic-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+        </symbol>
+        <!-- thumbs-up -->
+        <symbol id="ic-like" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z" />
+            <path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" />
+        </symbol>
+        <!-- message-circle -->
+        <symbol id="ic-comment" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </symbol>
+        <!-- link -->
+        <symbol id="ic-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+        </symbol>
+        <!-- upload / send-up -->
+        <symbol id="ic-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 16 12 12 8 16" />
+            <line x1="12" y1="12" x2="12" y2="21" />
+            <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3" />
+        </symbol>
+        <!-- search -->
+        <symbol id="ic-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </symbol>
+        <!-- arrow-left -->
+        <symbol id="ic-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+        </symbol>
+        <!-- arrow-right -->
+        <symbol id="ic-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6" />
+        </symbol>
+        <!-- gift -->
+        <symbol id="ic-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 12 20 22 4 22 4 12" />
+            <rect x="2" y="7" width="20" height="5" />
+            <line x1="12" y1="22" x2="12" y2="7" />
+            <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+            <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+        </symbol>
+        <!-- zap / lightning -->
+        <symbol id="ic-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        </symbol>
+        <!-- signal / wifi bars -->
+        <symbol id="ic-signal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="1" y1="6" x2="1" y2="18" />
+            <line x1="6" y1="11" x2="6" y2="18" />
+            <line x1="11" y1="8" x2="11" y2="18" />
+            <line x1="16" y1="3" x2="16" y2="18" />
+            <line x1="21" y1="6" x2="21" y2="18" />
+        </symbol>
+        <!-- battery -->
+        <symbol id="ic-battery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="6" width="18" height="12" rx="2" />
+            <line x1="23" y1="13" x2="23" y2="11" />
+            <line x1="5" y1="10" x2="5" y2="14" />
+            <line x1="9" y1="10" x2="9" y2="14" />
+            <line x1="13" y1="10" x2="13" y2="14" />
+        </symbol>
+        <!-- medal -->
+        <symbol id="ic-medal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="15" r="7" />
+            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+            <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </symbol>
+        <!-- scan / qr -->
+        <symbol id="ic-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+            <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+            <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+            <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+            <line x1="7" y1="12" x2="17" y2="12" />
+        </symbol>
+        <!-- instagram -->
+        <symbol id="ic-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+        </symbol>
+        <!-- facebook -->
+        <symbol id="ic-facebook" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+        </symbol>
+    </svg>
+
+    <!-- ══════════════════════════════════════
+     PHONE SHELL
+     ══════════════════════════════════════ -->
+    <div class="phone-wrapper">
+        <div class="phone-label">SOCAR QX — Interactive Prototype</div>
+        <div class="phone">
+            <div class="screen">
+
+                <!-- ════════════════════ SPLASH ════════════════════ -->
+                <div class="view active" id="splash">
+                    <div class="splash-bg"></div>
+                    <div class="splash-content">
+
+                        <div class="socar-logo-row">
+                            <div class="socar-flame">
+                                <svg width="28" height="28">
+                                    <use href="#ic-flame" />
+                                </svg>
+                            </div>
+                            <div class="socar-wordmark">SOCAR</div>
+                        </div>
+
+                        <div style="margin-bottom:32px;">
+                            <div class="splash-title">SOCAR<br><span class="accent">QX.</span></div>
+                            <div class="splash-sub" style="margin-top:6px;">
+                                გადაამოწმე ხარისხი.<br>გახდი ელჩი. დააგროვე ქულები.
+                            </div>
+                            <button class="btn-lime" onclick="showView('home')">
+                                დაიწყე
+                                <svg width="16" height="16">
+                                    <use href="#ic-arrow-right" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="splash-features">
+                            <div class="splash-feat">
+                                <div class="splash-feat-icon">
+                                    <svg width="22" height="22">
+                                        <use href="#ic-scan" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="splash-feat-title">QR სკანირება</div>
+                                    <div class="splash-feat-text">სადგურზე სკანირება — ნახე ხარისხი</div>
+                                </div>
+                            </div>
+                            <div class="splash-feat">
+                                <div class="splash-feat-icon">
+                                    <svg width="22" height="22">
+                                        <use href="#ic-trophy" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="splash-feat-title">QX Champion</div>
+                                    <div class="splash-feat-text">ქულები, დონეები, ჯილდოები</div>
+                                </div>
+                            </div>
+                            <div class="splash-feat">
+                                <div class="splash-feat-icon">
+                                    <svg width="22" height="22">
+                                        <use href="#ic-share" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="splash-feat-title">QX Social</div>
+                                    <div class="splash-feat-text">გაუზიარე მეგობრებს, მოიზიდე ახლები</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ════════════════════ HOME ════════════════════ -->
+                <div class="view" id="home">
+                    <div class="home-header">
+                        <div class="home-top">
+                            <div>
+                                <div class="home-greeting">გამარჯობა,</div>
+                                <div class="home-name">
+                                    ანდრო
+                                    <svg width="18" height="18" style="color:#fbbf24;">
+                                        <use href="#ic-zap" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <button class="notif-btn">
+                                <svg width="20" height="20">
+                                    <use href="#ic-bell" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="qx-score-card" onclick="showView('champion')">
+                            <div class="qx-top-row">
+                                <div class="qx-score-label">შენი QX ქულა</div>
+                                <div class="qx-level-badge">
+                                    <svg width="12" height="12" style="color:#c0c0c0;">
+                                        <use href="#ic-medal" />
+                                    </svg>
+                                    QX Verified
+                                </div>
+                            </div>
+                            <div class="qx-score-big">186</div>
+                            <div class="qx-progress-bar">
+                                <div class="qx-progress-fill"></div>
+                            </div>
+                            <div class="qx-progress-label">
+                                <span>
+                                    <svg width="11" height="11" style="color:#c0c0c0;">
+                                        <use href="#ic-medal" />
+                                    </svg>
+                                    100
+                                </span>
+                                <span>114 ქულა დარჩა</span>
+                                <span>
+                                    300
+                                    <svg width="11" height="11" style="color:#ffd700;">
+                                        <use href="#ic-medal" />
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="home-content">
+                        <div class="section-header" style="margin-bottom:14px;">
+                            <div class="section-title">სწრაფი მოქმედება</div>
+                        </div>
+                        <div class="quick-actions">
+                            <div class="qa-card lime" onclick="showQR()">
+                                <div class="qa-icon">
+                                    <svg width="28" height="28">
+                                        <use href="#ic-scan" />
+                                    </svg>
+                                </div>
+                                <div class="qa-title">QR სკანირება</div>
+                            </div>
+                            <div class="qa-card dark" onclick="showView('map-view')">
+                                <div class="qa-icon">
+                                    <svg width="28" height="28">
+                                        <use href="#ic-map-pin" />
+                                    </svg>
+                                </div>
+                                <div class="qa-title">სადგურების რუქა</div>
+                            </div>
+                            <div class="qa-card dark2" onclick="showView('champion')">
+                                <div class="qa-icon">
+                                    <svg width="28" height="28">
+                                        <use href="#ic-trophy" />
+                                    </svg>
+                                </div>
+                                <div class="qa-title">QX Champion</div>
+                            </div>
+                            <div class="qa-card outline" onclick="showView('social')">
+                                <div class="qa-icon">
+                                    <svg width="28" height="28">
+                                        <use href="#ic-share" />
+                                    </svg>
+                                </div>
+                                <div class="qa-title">გაზიარება</div>
+                            </div>
+                        </div>
+
+                        <div class="section-header">
+                            <div class="section-title">ახლომდებარე სადგურები</div>
+                            <div class="section-link" onclick="showView('map-view')">ყველა</div>
+                        </div>
+
+                        <!-- Station rows (onclick passes index into STATIONS array) -->
+                        <div class="station-card" onclick="openStation(2)">
+                            <div class="station-icon">
+                                <svg width="22" height="22">
+                                    <use href="#ic-fuel" />
+                                </svg>
+                            </div>
+                            <div class="station-info">
+                                <div class="station-name">SOCAR #047 — ვაკე</div>
+                                <div class="station-addr">ი. ჭავჭავაძის გამზ. 45</div>
+                            </div>
+                            <div class="station-right">
+                                <div class="score-badge">
+                                    <svg width="10" height="10" style="color:#C8F135;">
+                                        <use href="#ic-star-fill" />
+                                    </svg>
+                                    4.9
+                                </div>
+                                <div class="dist-badge">0.3 კმ</div>
+                            </div>
+                        </div>
+
+                        <div class="station-card" onclick="openStation(1)">
+                            <div class="station-icon">
+                                <svg width="22" height="22">
+                                    <use href="#ic-fuel" />
+                                </svg>
+                            </div>
+                            <div class="station-info">
+                                <div class="station-name">SOCAR #031 — საბურთალო</div>
+                                <div class="station-addr">ი. ჭავჭავაძის გამზ. 78</div>
+                            </div>
+                            <div class="station-right">
+                                <div class="score-badge">
+                                    <svg width="10" height="10" style="color:#C8F135;">
+                                        <use href="#ic-star-fill" />
+                                    </svg>
+                                    4.7
+                                </div>
+                                <div class="dist-badge">1.1 კმ</div>
+                            </div>
+                        </div>
+
+                        <div class="station-card" onclick="openStation(0)">
+                            <div class="station-icon">
+                                <svg width="22" height="22">
+                                    <use href="#ic-fuel" />
+                                </svg>
+                            </div>
+                            <div class="station-info">
+                                <div class="station-name">SOCAR #012 — გლდანი</div>
+                                <div class="station-addr">გლდანი–ნაძალადევის გზ., 1</div>
+                            </div>
+                            <div class="station-right">
+                                <div class="score-badge">
+                                    <svg width="10" height="10" style="color:#C8F135;">
+                                        <use href="#ic-star-fill" />
+                                    </svg>
+                                    4.8
+                                </div>
+                                <div class="dist-badge">3.4 კმ</div>
+                            </div>
+                        </div>
+
+                        <div class="station-card" onclick="openStation(7)">
+                            <div class="station-icon">
+                                <svg width="22" height="22">
+                                    <use href="#ic-fuel" />
+                                </svg>
+                            </div>
+                            <div class="station-info">
+                                <div class="station-name">SOCAR #091 — დიდუბე</div>
+                                <div class="station-addr">მ. კოსტავას ქ. 60</div>
+                            </div>
+                            <div class="station-right">
+                                <div class="score-badge">
+                                    <svg width="10" height="10" style="color:#C8F135;">
+                                        <use href="#ic-star-fill" />
+                                    </svg>
+                                    4.9
+                                </div>
+                                <div class="dist-badge">2.8 კმ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ════════════════════ STATION DETAIL ════════════════════ -->
+                <div class="view" id="station">
+                    <div class="station-header">
+                        <button class="back-btn" onclick="goBack()">
+                            <svg width="16" height="16">
+                                <use href="#ic-arrow-left" />
+                            </svg>
+                            უკან
+                        </button>
+                        <div class="station-hdr-title">SOCAR #047</div>
+                        <div class="station-hdr-sub">ი. ჭავჭავაძის გამზ. 45, ვაკე</div>
+                        <div class="live-badge">
+                            <span class="live-dot"></span>
+                            LIVE მონაცემები
+                        </div>
+                    </div>
+
+                    <div class="station-content">
+                        <div class="update-hint">
+                            <svg width="13" height="13" style="color:var(--gray);">
+                                <use href="#ic-clock" />
+                            </svg>
+                            განახლდა 2 წუთის წინ
+                        </div>
+
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <div class="metric-icon">
+                                    <svg width="20" height="20">
+                                        <use href="#ic-fuel" />
+                                    </svg>
+                                </div>
+                                <div class="metric-label">Diesel სისუფთავე</div>
+                                <div class="metric-value good">98.4%</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-icon">
+                                    <svg width="20" height="20">
+                                        <use href="#ic-thermo" />
+                                    </svg>
+                                </div>
+                                <div class="metric-label">ტემპერატურა</div>
+                                <div class="metric-value">15.2°C</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-icon">
+                                    <svg width="20" height="20">
+                                        <use href="#ic-flask" />
+                                    </svg>
+                                </div>
+                                <div class="metric-label">ბოლო ლაბ. ტესტი</div>
+                                <div class="metric-value orange">დღეს</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-icon">
+                                    <svg width="20" height="20">
+                                        <use href="#ic-star" />
+                                    </svg>
+                                </div>
+                                <div class="metric-label">QX სქოფი</div>
+                                <div class="metric-value good">4.9 / 5</div>
+                            </div>
+                        </div>
+
+                        <div class="cert-banner">
+                            <div class="cert-icon">
+                                <svg width="24" height="24">
+                                    <use href="#ic-shield" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="cert-title">ISO 9001 სერტიფიცირებული</div>
+                                <div class="cert-text">ბოლო ინსპექცია: 10 მარტი 2026</div>
+                            </div>
+                        </div>
+
+                        <div class="rate-card">
+                            <div class="rate-title">შეაფასე ეს სადგური</div>
+                            <div class="rate-sub">+10 QX ქულა შეფასებისთვის</div>
+                            <div class="stars-row" id="stars">
+                                <button class="star-btn" onclick="rateStar(1)">★</button>
+                                <button class="star-btn" onclick="rateStar(2)">★</button>
+                                <button class="star-btn" onclick="rateStar(3)">★</button>
+                                <button class="star-btn" onclick="rateStar(4)">★</button>
+                                <button class="star-btn" onclick="rateStar(5)">★</button>
+                            </div>
+                            <div class="earn-label">
+                                <span>შეფასებისთვის მიიღებ</span>
+                                <span class="earn-pts">+10 ქულა</span>
+                            </div>
+                        </div>
+
+                        <div class="reviews-section">
+                            <div class="reviews-title">ბოლო შეფასებები</div>
+                            <div class="review-item">
+                                <div class="review-avatar">
+                                    <svg width="16" height="16">
+                                        <use href="#ic-user" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="review-name">ნინო მ.</div>
+                                    <div class="review-meta">
+                                        <span class="review-stars">★★★★★</span>
+                                        · 2 საათის წინ
+                                    </div>
+                                    <div class="review-text">"ყოველთვის სუფთა და სწრაფი მომსახურება!"</div>
+                                </div>
+                            </div>
+                            <div class="review-item">
+                                <div class="review-avatar">
+                                    <svg width="16" height="16">
+                                        <use href="#ic-user" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="review-name">დავით კ.</div>
+                                    <div class="review-meta">
+                                        <span class="review-stars">★★★★★</span>
+                                        · გუშინ
+                                    </div>
+                                    <div class="review-text">"QR-ი ვსკანირე, ყველა მაჩვენებელი მწვანეა"</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ════════════════════ CHAMPION ════════════════════ -->
+                <div class="view" id="champion">
+                    <div class="champion-header">
+                        <div class="trophy-big">
+                            <svg width="64" height="64">
+                                <use href="#ic-trophy" />
+                            </svg>
+                        </div>
+                        <div class="champion-title">QX CHAMPION</div>
+                        <div class="champion-level">
+                            <svg width="13" height="13" style="color:#c0c0c0;">
+                                <use href="#ic-medal" />
+                            </svg>
+                            QX Verified — ანდრო
+                        </div>
+                    </div>
+
+                    <div class="champion-content">
+                        <div class="big-score-card">
+                            <div class="big-score-label">სულ ქულები</div>
+                            <div class="big-score-num">186</div>
+                            <div class="big-progress">
+                                <div class="big-progress-fill"></div>
+                            </div>
+                            <div class="progress-labels">
+                                <span>
+                                    <svg width="11" height="11" style="color:#c0c0c0;">
+                                        <use href="#ic-medal" />
+                                    </svg>
+                                    100
+                                </span>
+                                <span>114 ქულა დარჩა Champion-მდე</span>
+                                <span>
+                                    300
+                                    <svg width="11" height="11" style="color:#ffd700;">
+                                        <use href="#ic-medal" />
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="levels-row">
+                            <div class="level-pill done" style="background:rgba(180,120,60,0.12);color:#d4983c;">
+                                <div class="lv-icon">
+                                    <svg width="22" height="22">
+                                        <use href="#ic-medal" />
+                                    </svg>
+                                </div>
+                                <div class="lv-name">Explorer</div>
+                                <div class="lv-pts">0–99</div>
+                            </div>
+                            <div class="level-pill current" style="background:rgba(200,241,53,0.1);color:var(--lime);">
+                                <div class="lv-icon">
+                                    <svg width="22" height="22" style="color:#c0c0c0;">
+                                        <use href="#ic-medal" />
+                                    </svg>
+                                </div>
+                                <div class="lv-name">Verified</div>
+                                <div class="lv-pts">100–299</div>
+                            </div>
+                            <div class="level-pill" style="background:rgba(255,215,0,0.08);color:#ffd700;">
+                                <div class="lv-icon">
+                                    <svg width="22" height="22" style="color:#ffd700;">
+                                        <use href="#ic-medal" />
+                                    </svg>
+                                </div>
+                                <div class="lv-name">Champion</div>
+                                <div class="lv-pts">300+</div>
+                            </div>
+                        </div>
+
+                        <div class="section-title" style="margin-bottom:12px;">როგორ მოაგრო ქულები</div>
+
+                        <div class="activity-item">
+                            <div class="act-icon">
+                                <svg width="20" height="20">
+                                    <use href="#ic-scan" />
+                                </svg>
+                            </div>
+                            <div class="act-info">
+                                <div class="act-title">QR სკანირება — #047</div>
+                                <div class="act-sub">დღეს, 14:32</div>
+                            </div>
+                            <div class="act-pts">+5</div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="act-icon">
+                                <svg width="20" height="20">
+                                    <use href="#ic-star" />
+                                </svg>
+                            </div>
+                            <div class="act-info">
+                                <div class="act-title">შეფასება — #047</div>
+                                <div class="act-sub">დღეს, 14:34</div>
+                            </div>
+                            <div class="act-pts">+10</div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="act-icon">
+                                <svg width="20" height="20">
+                                    <use href="#ic-share" />
+                                </svg>
+                            </div>
+                            <div class="act-info">
+                                <div class="act-title">სოც. მედიაში გაზიარება</div>
+                                <div class="act-sub">გუშინ, 18:15</div>
+                            </div>
+                            <div class="act-pts">+15</div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="act-icon">
+                                <svg width="20" height="20">
+                                    <use href="#ic-scan" />
+                                </svg>
+                            </div>
+                            <div class="act-info">
+                                <div class="act-title">QR სკანირება — #031</div>
+                                <div class="act-sub">3 დღის წინ</div>
+                            </div>
+                            <div class="act-pts">+5</div>
+                        </div>
+
+                        <div class="rewards-card">
+                            <div class="rewards-title">
+                                <svg width="16" height="16">
+                                    <use href="#ic-gift" />
+                                </svg>
+                                QX Champion ჯილდოები
+                            </div>
+                            <div class="reward-row">
+                                <div class="reward-row-icon">
+                                    <svg width="14" height="14" style="color:#d4983c;">
+                                        <use href="#ic-medal" />
+                                    </svg>
+                                </div>
+                                <div class="reward-row-text">
+                                    <div class="reward-row-level">Explorer</div>
+                                    5% ფასდაკლება SOCAR Shop-ში
+                                </div>
+                            </div>
+                            <div class="reward-row">
+                                <div class="reward-row-icon">
+                                    <svg width="14" height="14" style="color:#c0c0c0;">
+                                        <use href="#ic-medal" />
+                                    </svg>
+                                </div>
+                                <div class="reward-row-text">
+                                    <div class="reward-row-level">Verified</div>
+                                    10% ფასდაკლება + უფასო ყავა ყოველ კვირა
+                                </div>
+                            </div>
+                            <div class="reward-row">
+                                <div class="reward-row-icon">
+                                    <svg width="14" height="14" style="color:#ffd700;">
+                                        <use href="#ic-medal" />
+                                    </svg>
+                                </div>
+                                <div class="reward-row-text">
+                                    <div class="reward-row-level">Champion</div>
+                                    15% ფასდაკლება + ექსკლუზიური ივენთები
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ════════════════════ MAP ════════════════════ -->
+                <div class="view" id="map-view">
+                    <div class="map-header">
+                        <div class="map-title">სადგურების რუქა</div>
+                        <div class="map-sub">თბილისი · 8 სადგური</div>
+                        <div class="search-bar">
+                            <div class="search-icon">
+                                <svg width="16" height="16">
+                                    <use href="#ic-search" />
+                                </svg>
+                            </div>
+                            <input type="text" placeholder="მოძებნე სადგური...">
+                        </div>
+                    </div>
+
+                    <!-- Real Leaflet map -->
+                    <div id="leaflet-map"></div>
+
+                    <div class="map-list">
+                        <div class="filter-row">
+                            <button class="filter-chip active" onclick="filterChip(this)">ყველა</button>
+                            <button class="filter-chip" onclick="filterChip(this)">ახლოს</button>
+                            <button class="filter-chip" onclick="filterChip(this)">QX 4.8+</button>
+                            <button class="filter-chip" onclick="filterChip(this)">24/7</button>
+                        </div>
+
+                        <div class="station-card" onclick="openStation(2)">
+                            <div class="station-icon"><svg width="22" height="22">
+                                    <use href="#ic-fuel" />
+                                </svg></div>
+                            <div class="station-info">
+                                <div class="station-name">SOCAR #047 — ვაკე</div>
+                                <div class="station-addr">ი. ჭავჭავაძის გამზ. 45</div>
+                            </div>
+                            <div class="station-right">
+                                <div class="score-badge"><svg width="10" height="10" style="color:#C8F135;">
+                                        <use href="#ic-star-fill" />
+                                    </svg>4.9</div>
+                                <div class="dist-badge">0.3 კმ</div>
+                            </div>
+                        </div>
+
+                        <div class="station-card" onclick="openStation(7)">
+                            <div class="station-icon"><svg width="22" height="22">
+                                    <use href="#ic-fuel" />
+                                </svg></div>
+                            <div class="station-info">
+                                <div class="station-name">SOCAR #091 — დიდუბე</div>
+                                <div class="station-addr">მ. კოსტავას ქ. 60</div>
+                            </div>
+                            <div class="station-right">
+                                <div class="score-badge"><svg width="10" height="10" style="color:#C8F135;">
+                                        <use href="#ic-star-fill" />
+                                    </svg>4.9</div>
+                                <div class="dist-badge">2.8 კმ</div>
+                            </div>
+                        </div>
+
+                        <div class="station-card" onclick="openStation(1)">
+                            <div class="station-icon"><svg width="22" height="22">
+                                    <use href="#ic-fuel" />
+                                </svg></div>
+                            <div class="station-info">
+                                <div class="station-name">SOCAR #031 — საბურთალო</div>
+                                <div class="station-addr">ი. ჭავჭავაძის გამზ. 78</div>
+                            </div>
+                            <div class="station-right">
+                                <div class="score-badge"><svg width="10" height="10" style="color:#C8F135;">
+                                        <use href="#ic-star-fill" />
+                                    </svg>4.7</div>
+                                <div class="dist-badge">1.1 კმ</div>
+                            </div>
+                        </div>
+
+                        <div class="station-card" onclick="openStation(6)">
+                            <div class="station-icon"><svg width="22" height="22">
+                                    <use href="#ic-fuel" />
+                                </svg></div>
+                            <div class="station-info">
+                                <div class="station-name">SOCAR #083 — ნაძალადევი</div>
+                                <div class="station-addr">ი. გოგებაშვილის ქ. 4</div>
+                            </div>
+                            <div class="station-right">
+                                <div class="score-badge"><svg width="10" height="10" style="color:#C8F135;">
+                                        <use href="#ic-star-fill" />
+                                    </svg>4.8</div>
+                                <div class="dist-badge">3.9 კმ</div>
+                            </div>
+                        </div>
+
+                        <div class="station-card" onclick="openStation(0)">
+                            <div class="station-icon"><svg width="22" height="22">
+                                    <use href="#ic-fuel" />
+                                </svg></div>
+                            <div class="station-info">
+                                <div class="station-name">SOCAR #012 — გლდანი</div>
+                                <div class="station-addr">გლდანი–ნაძალადევის გზ., 1</div>
+                            </div>
+                            <div class="station-right">
+                                <div class="score-badge"><svg width="10" height="10" style="color:#C8F135;">
+                                        <use href="#ic-star-fill" />
+                                    </svg>4.8</div>
+                                <div class="dist-badge">3.4 კმ</div>
+                            </div>
+                        </div>
+
+                        <div class="station-card" onclick="openStation(4)">
+                            <div class="station-icon"><svg width="22" height="22">
+                                    <use href="#ic-fuel" />
+                                </svg></div>
+                            <div class="station-info">
+                                <div class="station-name">SOCAR #064 — ისანი</div>
+                                <div class="station-addr">კახეთის გ/მ. 8</div>
+                            </div>
+                            <div class="station-right">
+                                <div class="score-badge"><svg width="10" height="10" style="color:#C8F135;">
+                                        <use href="#ic-star-fill" />
+                                    </svg>4.7</div>
+                                <div class="dist-badge">5.2 კმ</div>
+                            </div>
+                        </div>
+
+                        <div class="station-card" onclick="openStation(3)">
+                            <div class="station-icon"><svg width="22" height="22">
+                                    <use href="#ic-fuel" />
+                                </svg></div>
+                            <div class="station-info">
+                                <div class="station-name">SOCAR #058 — ვარკეთილი</div>
+                                <div class="station-addr">ვარკეთილის გამზ. 22</div>
+                            </div>
+                            <div class="station-right">
+                                <div class="score-badge"><svg width="10" height="10" style="color:#C8F135;">
+                                        <use href="#ic-star-fill" />
+                                    </svg>4.6</div>
+                                <div class="dist-badge">4.1 კმ</div>
+                            </div>
+                        </div>
+
+                        <div class="station-card" onclick="openStation(5)">
+                            <div class="station-icon"><svg width="22" height="22">
+                                    <use href="#ic-fuel" />
+                                </svg></div>
+                            <div class="station-info">
+                                <div class="station-name">SOCAR #079 — სამგორი</div>
+                                <div class="station-addr">სამგორის ქ. 3</div>
+                            </div>
+                            <div class="station-right">
+                                <div class="score-badge"><svg width="10" height="10" style="color:#C8F135;">
+                                        <use href="#ic-star-fill" />
+                                    </svg>4.5</div>
+                                <div class="dist-badge">6.8 კმ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ════════════════════ SOCIAL ════════════════════ -->
+                <div class="view" id="social">
+                    <div class="social-header">
+                        <div class="social-title">QX Social</div>
+                        <div class="social-sub">გაუზიარე ხარისხი — მოიზიდე ახლები</div>
+                    </div>
+
+                    <div class="social-content">
+                        <div class="share-card">
+                            <div class="share-card-title">გაუზიარე შენი QX ქულა</div>
+                            <div class="share-card-sub">გაზიარებისთვის +15 ქულა</div>
+                            <div class="my-qx-card">
+                                <div>
+                                    <div class="qx-card-label">ჩემი QX ქულა</div>
+                                    <div class="qx-card-score">186</div>
+                                    <div class="qx-card-station">SOCAR #047 — ვაკე</div>
+                                </div>
+                            </div>
+                            <div class="share-btns">
+                                <button class="share-btn ig" onclick="showToast('share','Instagram-ზე გაზიარება...')">
+                                    <svg width="14" height="14">
+                                        <use href="#ic-instagram" />
+                                    </svg>
+                                    Instagram
+                                </button>
+                                <button class="share-btn fb" onclick="showToast('share','Facebook-ზე გაზიარება...')">
+                                    <svg width="14" height="14">
+                                        <use href="#ic-facebook" />
+                                    </svg>
+                                    Facebook
+                                </button>
+                                <button class="share-btn copy" onclick="showToast('check','ლინკი კოპირებულია!')">
+                                    <svg width="14" height="14">
+                                        <use href="#ic-link" />
+                                    </svg>
+                                    ლინკი
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="section-title" style="margin-bottom:12px;">სათემო ფიდი</div>
+
+                        <div class="feed-item">
+                            <div class="feed-user">
+                                <div class="feed-avatar">ნ</div>
+                                <div class="feed-user-info">
+                                    <div class="feed-user-name">
+                                        ნინო მ.
+                                        <span class="feed-badge">
+                                            &nbsp;
+                                            <svg width="10" height="10" style="color:#ffd700;vertical-align:middle;">
+                                                <use href="#ic-medal" />
+                                            </svg>
+                                            Champion
+                                        </span>
+                                    </div>
+                                    <div class="feed-user-time">2 საათის წინ</div>
+                                </div>
+                            </div>
+                            <div class="feed-content">
+                                <div class="feed-station">SOCAR #047 — ვაკე</div>
+                                <div class="feed-text">ყოველ კვირა ვმოწმებ — ყოველთვის იდეალური მაჩვენებლები!</div>
+                                <div class="feed-score-row">
+                                    <div class="feed-score">98.4</div>
+                                    <div class="feed-score-label">Diesel სისუფთავე</div>
+                                </div>
+                            </div>
+                            <div class="feed-actions">
+                                <button class="feed-action-btn" onclick="showToast('check','ლაიქი!')">
+                                    <svg width="13" height="13">
+                                        <use href="#ic-like" />
+                                    </svg>
+                                    24
+                                </button>
+                                <button class="feed-action-btn">
+                                    <svg width="13" height="13">
+                                        <use href="#ic-comment" />
+                                    </svg>
+                                    3
+                                </button>
+                                <button class="feed-action-btn" onclick="showToast('share','გაზიარება...')">
+                                    <svg width="13" height="13">
+                                        <use href="#ic-upload" />
+                                    </svg>
+                                    გაზიარება
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="feed-item">
+                            <div class="feed-user">
+                                <div class="feed-avatar" style="background:#4A9EFF;color:white;">დ</div>
+                                <div class="feed-user-info">
+                                    <div class="feed-user-name">
+                                        დავით კ.
+                                        <span class="feed-badge">
+                                            &nbsp;
+                                            <svg width="10" height="10" style="color:#c0c0c0;vertical-align:middle;">
+                                                <use href="#ic-medal" />
+                                            </svg>
+                                            Verified
+                                        </span>
+                                    </div>
+                                    <div class="feed-user-time">5 საათის წინ</div>
+                                </div>
+                            </div>
+                            <div class="feed-content">
+                                <div class="feed-station">SOCAR #031 — საბურთალო</div>
+                                <div class="feed-text">QR-ი ვსკანირე — ყველა მაჩვენებელი მწვანეა. ვენდობი!</div>
+                                <div class="feed-score-row">
+                                    <div class="feed-score">4.7</div>
+                                    <div class="feed-score-label">QX სქოფი</div>
+                                </div>
+                            </div>
+                            <div class="feed-actions">
+                                <button class="feed-action-btn" onclick="showToast('check','ლაიქი!')">
+                                    <svg width="13" height="13">
+                                        <use href="#ic-like" />
+                                    </svg>
+                                    18
+                                </button>
+                                <button class="feed-action-btn">
+                                    <svg width="13" height="13">
+                                        <use href="#ic-comment" />
+                                    </svg>
+                                    1
+                                </button>
+                                <button class="feed-action-btn" onclick="showToast('share','გაზიარება...')">
+                                    <svg width="13" height="13">
+                                        <use href="#ic-upload" />
+                                    </svg>
+                                    გაზიარება
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ════════════════════ QR OVERLAY ════════════════════ -->
+                <div class="qr-overlay" id="qr-overlay">
+                    <div class="qr-title">SOCAR QX</div>
+                    <div class="qr-sub">მიუახლოვე კამერა QR კოდს</div>
+                    <div class="qr-frame">
+                        <div class="qr-corner tl"></div>
+                        <div class="qr-corner tr"></div>
+                        <div class="qr-corner bl"></div>
+                        <div class="qr-corner br"></div>
+                        <div class="qr-scan-line"></div>
+                    </div>
+                    <div class="qr-hint">
+                        <svg width="14" height="14">
+                            <use href="#ic-zap" />
+                        </svg>
+                        +5 QX ქულა სკანირებისთვის
+                    </div>
+                    <button class="qr-close" onclick="closeQR()">დახურვა</button>
+                </div>
+
+                <!-- ════════════════════ GLOBAL NAV ════════════════════ -->
+                <div class="shared-nav" id="global-nav" style="display:none">
+                    <button class="nav-item" data-nav="home" onclick="showView('home')">
+                        <span class="nav-icon"><svg width="22" height="22">
+                                <use href="#ic-home" />
+                            </svg></span>
+                        <span class="nav-label">მთავარი</span>
+                    </button>
+                    <button class="nav-item" data-nav="map" onclick="showView('map-view')">
+                        <span class="nav-icon"><svg width="22" height="22">
+                                <use href="#ic-map-pin" />
+                            </svg></span>
+                        <span class="nav-label">სადგურები</span>
+                    </button>
+                    <button class="nav-center-btn" onclick="showQR()">
+                        <svg width="22" height="22">
+                            <use href="#ic-scan" />
+                        </svg>
+                    </button>
+                    <button class="nav-item" data-nav="champion" onclick="showView('champion')">
+                        <span class="nav-icon"><svg width="22" height="22">
+                                <use href="#ic-trophy" />
+                            </svg></span>
+                        <span class="nav-label">Champion</span>
+                    </button>
+                    <button class="nav-item" data-nav="social" onclick="showView('social')">
+                        <span class="nav-icon"><svg width="22" height="22">
+                                <use href="#ic-share" />
+                            </svg></span>
+                        <span class="nav-label">გაზიარება</span>
+                    </button>
+                </div>
+
+                <!-- Toast -->
+                <div class="toast" id="toast"></div>
+
+            </div><!-- /screen -->
+        </div><!-- /phone -->
+    </div><!-- /phone-wrapper -->
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- App logic -->
+    <script src="app.js"></script>
+</body>
+
+</html>
