@@ -151,6 +151,31 @@ function rateStar(n) {
 function filterChip(el) {
     document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
     el.classList.add('active');
+
+    const filter = el.textContent.trim();
+    const cards = document.querySelectorAll('#map-view .map-list .station-card');
+    cards.forEach(card => {
+        const score = parseFloat(card.dataset.score);
+        const dist  = parseFloat(card.dataset.dist);
+        const open24 = card.dataset.open24 === 'true';
+
+        let visible = true;
+        if (filter === 'ახლოს')  visible = dist <= 2;
+        else if (filter === 'QX 4.8+') visible = score >= 4.8;
+        else if (filter === '24/7')    visible = open24;
+        // 'ყველა' — show all
+
+        card.style.display = visible ? '' : 'none';
+    });
+}
+
+/* ── Notifications ── */
+function showNotifs() {
+    document.getElementById('notif-overlay').classList.add('show');
+}
+
+function closeNotifs() {
+    document.getElementById('notif-overlay').classList.remove('show');
 }
 
 /* ── Toast ── */
