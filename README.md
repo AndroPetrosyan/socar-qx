@@ -5,6 +5,7 @@ An interactive mobile UI prototype for the SOCAR QX loyalty and fuel-quality pla
 ![SOCAR QX](https://img.shields.io/badge/SOCAR-QX-C8F135?style=for-the-badge&labelColor=111111)
 ![Vanilla JS](https://img.shields.io/badge/Vanilla-JS-F7DF1E?style=for-the-badge&logo=javascript&labelColor=111111)
 ![Leaflet](https://img.shields.io/badge/Leaflet-1.9.4-199900?style=for-the-badge&logo=leaflet&labelColor=111111)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge&labelColor=111111)
 
 ---
 
@@ -120,3 +121,23 @@ Points are earned by scanning QR codes (+5 pts), rating stations (+10 pts), and 
 ## Browser Support
 
 Any modern browser (Chrome, Edge, Firefox, Safari). The prototype is desktop-viewed but mobile-sized — best experienced at 100% zoom on a 1080p+ display.
+
+---
+
+## Contributing
+
+This is a UI prototype / design concept. Contributions, feedback, and forks are welcome.
+
+1. Fork the repo
+2. Create a feature branch: `git checkout -b feature/my-change`
+3. Commit your changes: `git commit -m 'Add my change'`
+4. Push the branch: `git push origin feature/my-change`
+5. Open a Pull Request
+
+Please keep PRs focused — one change per PR makes review easier.
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE).
