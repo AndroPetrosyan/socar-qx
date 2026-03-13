@@ -44,10 +44,15 @@ SOCAR QX is a gamified fuel-quality verification app concept. Users earn QX poin
 
 ```
 socar-qx/
-├── socar_qx_app_v3.html   # Main HTML — markup, SVG sprite, all views
-├── app.js                 # App logic — navigation, map, events, toast
-├── styles.css             # Full design system — tokens, components, views
-└── README.md
+├── index.html             # Main HTML — markup, SVG sprite, all views
+├── src/
+│   ├── css/
+│   │   └── styles.css     # Full design system — tokens, components, views
+│   └── js/
+│       └── app.js         # App logic — navigation, map, events, toast
+├── README.md
+├── LICENSE
+└── .gitignore
 ```
 
 ---
@@ -58,7 +63,7 @@ No build tools or package manager required.
 
 ```bash
 # Clone or download the repo, then just open the HTML file:
-start socar_qx_app_v3.html
+start index.html
 ```
 
 Or serve it locally to avoid any browser mixed-content restrictions with the map tiles:
@@ -66,7 +71,7 @@ Or serve it locally to avoid any browser mixed-content restrictions with the map
 ```bash
 # Python 3
 python -m http.server 8080
-# then open http://localhost:8080/socar_qx_app_v3.html
+# then open http://localhost:8080/index.html
 ```
 
 ---

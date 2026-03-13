@@ -10,7 +10,7 @@
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <!-- App styles -->
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="src/css/styles.css">
 </head>
 
 <body>
@@ -244,9 +244,9 @@
                             <div class="socar-wordmark">SOCAR</div>
                         </div>
 
-                        <div style="margin-bottom:32px;">
+                        <div class="splash-intro">
                             <div class="splash-title">SOCAR<br><span class="accent">QX.</span></div>
-                            <div class="splash-sub" style="margin-top:6px;">
+                            <div class="splash-sub">
                                 გადაამოწმე ხარისხი.<br>გახდი ელჩი. დააგროვე ქულები.
                             </div>
                             <button class="btn-lime" onclick="showView('home')">
@@ -304,7 +304,7 @@
                                 <div class="home-greeting">გამარჯობა,</div>
                                 <div class="home-name">
                                     ანდრო
-                                    <svg width="18" height="18" style="color:#fbbf24;">
+                                    <svg width="18" height="18" class="icon-amber">
                                         <use href="#ic-zap" />
                                     </svg>
                                 </div>
@@ -320,7 +320,7 @@
                             <div class="qx-top-row">
                                 <div class="qx-score-label">შენი QX ქულა</div>
                                 <div class="qx-level-badge">
-                                    <svg width="12" height="12" style="color:#c0c0c0;">
+                                    <svg width="12" height="12" class="icon-silver">
                                         <use href="#ic-medal" />
                                     </svg>
                                     QX Verified
@@ -332,7 +332,7 @@
                             </div>
                             <div class="qx-progress-label">
                                 <span>
-                                    <svg width="11" height="11" style="color:#c0c0c0;">
+                                    <svg width="11" height="11" class="icon-silver">
                                         <use href="#ic-medal" />
                                     </svg>
                                     100
@@ -340,7 +340,7 @@
                                 <span>114 ქულა დარჩა</span>
                                 <span>
                                     300
-                                    <svg width="11" height="11" style="color:#ffd700;">
+                                    <svg width="11" height="11" class="icon-gold">
                                         <use href="#ic-medal" />
                                     </svg>
                                 </span>
@@ -349,7 +349,7 @@
                     </div>
 
                     <div class="home-content">
-                        <div class="section-header" style="margin-bottom:14px;">
+                        <div class="section-header">
                             <div class="section-title">სწრაფი მოქმედება</div>
                         </div>
                         <div class="quick-actions">
@@ -405,7 +405,7 @@
                             </div>
                             <div class="station-right">
                                 <div class="score-badge">
-                                    <svg width="10" height="10" style="color:#C8F135;">
+                                    <svg width="10" height="10">
                                         <use href="#ic-star-fill" />
                                     </svg>
                                     4.9
@@ -426,7 +426,7 @@
                             </div>
                             <div class="station-right">
                                 <div class="score-badge">
-                                    <svg width="10" height="10" style="color:#C8F135;">
+                                    <svg width="10" height="10">
                                         <use href="#ic-star-fill" />
                                     </svg>
                                     4.7
@@ -447,7 +447,7 @@
                             </div>
                             <div class="station-right">
                                 <div class="score-badge">
-                                    <svg width="10" height="10" style="color:#C8F135;">
+                                    <svg width="10" height="10">
                                         <use href="#ic-star-fill" />
                                     </svg>
                                     4.8
@@ -468,7 +468,7 @@
                             </div>
                             <div class="station-right">
                                 <div class="score-badge">
-                                    <svg width="10" height="10" style="color:#C8F135;">
+                                    <svg width="10" height="10">
                                         <use href="#ic-star-fill" />
                                     </svg>
                                     4.9
@@ -498,7 +498,7 @@
 
                     <div class="station-content">
                         <div class="update-hint">
-                            <svg width="13" height="13" style="color:var(--gray);">
+                            <svg width="13" height="13">
                                 <use href="#ic-clock" />
                             </svg>
                             განახლდა 2 წუთის წინ
@@ -617,7 +617,7 @@
                         </div>
                         <div class="champion-title">QX CHAMPION</div>
                         <div class="champion-level">
-                            <svg width="13" height="13" style="color:#c0c0c0;">
+                            <svg width="13" height="13" class="icon-silver">
                                 <use href="#ic-medal" />
                             </svg>
                             QX Verified — ანდრო
@@ -633,7 +633,7 @@
                             </div>
                             <div class="progress-labels">
                                 <span>
-                                    <svg width="11" height="11" style="color:#c0c0c0;">
+                                    <svg width="11" height="11" class="icon-silver">
                                         <use href="#ic-medal" />
                                     </svg>
                                     100
@@ -641,7 +641,7 @@
                                 <span>114 ქულა დარჩა Champion-მდე</span>
                                 <span>
                                     300
-                                    <svg width="11" height="11" style="color:#ffd700;">
+                                    <svg width="11" height="11" class="icon-gold">
                                         <use href="#ic-medal" />
                                     </svg>
                                 </span>
@@ -649,7 +649,7 @@
                         </div>
 
                         <div class="levels-row">
-                            <div class="level-pill done" style="background:rgba(180,120,60,0.12);color:#d4983c;">
+                            <div class="level-pill done level-pill--bronze">
                                 <div class="lv-icon">
                                     <svg width="22" height="22">
                                         <use href="#ic-medal" />
@@ -658,18 +658,18 @@
                                 <div class="lv-name">Explorer</div>
                                 <div class="lv-pts">0–99</div>
                             </div>
-                            <div class="level-pill current" style="background:rgba(200,241,53,0.1);color:var(--lime);">
+                            <div class="level-pill current level-pill--lime">
                                 <div class="lv-icon">
-                                    <svg width="22" height="22" style="color:#c0c0c0;">
+                                    <svg width="22" height="22" class="icon-silver">
                                         <use href="#ic-medal" />
                                     </svg>
                                 </div>
                                 <div class="lv-name">Verified</div>
                                 <div class="lv-pts">100–299</div>
                             </div>
-                            <div class="level-pill" style="background:rgba(255,215,0,0.08);color:#ffd700;">
+                            <div class="level-pill level-pill--gold">
                                 <div class="lv-icon">
-                                    <svg width="22" height="22" style="color:#ffd700;">
+                                    <svg width="22" height="22" class="icon-gold">
                                         <use href="#ic-medal" />
                                     </svg>
                                 </div>
@@ -678,7 +678,7 @@
                             </div>
                         </div>
 
-                        <div class="section-title" style="margin-bottom:12px;">როგორ მოაგრო ქულები</div>
+                        <div class="section-title section-title--sm-gap">როგორ მოაგრო ქულები</div>
 
                         <div class="activity-item">
                             <div class="act-icon">
@@ -741,7 +741,7 @@
                             </div>
                             <div class="reward-row">
                                 <div class="reward-row-icon">
-                                    <svg width="14" height="14" style="color:#d4983c;">
+                                    <svg width="14" height="14" class="icon-bronze">
                                         <use href="#ic-medal" />
                                     </svg>
                                 </div>
@@ -752,7 +752,7 @@
                             </div>
                             <div class="reward-row">
                                 <div class="reward-row-icon">
-                                    <svg width="14" height="14" style="color:#c0c0c0;">
+                                    <svg width="14" height="14" class="icon-silver">
                                         <use href="#ic-medal" />
                                     </svg>
                                 </div>
@@ -763,7 +763,7 @@
                             </div>
                             <div class="reward-row">
                                 <div class="reward-row-icon">
-                                    <svg width="14" height="14" style="color:#ffd700;">
+                                    <svg width="14" height="14" class="icon-gold">
                                         <use href="#ic-medal" />
                                     </svg>
                                 </div>
@@ -803,129 +803,137 @@
                         </div>
 
                         <div class="station-card" onclick="openStation(2)">
-                            <div class="station-icon"><svg width="22" height="22">
-                                    <use href="#ic-fuel" />
-                                </svg></div>
+                            <div class="station-icon">
+                                <svg width="22" height="22"><use href="#ic-fuel" /></svg>
+                            </div>
                             <div class="station-info">
                                 <div class="station-name">SOCAR #047 — ვაკე</div>
                                 <div class="station-addr">ი. ჭავჭავაძის გამზ. 45</div>
                             </div>
                             <div class="station-right">
-                                <div class="score-badge"><svg width="10" height="10" style="color:#C8F135;">
-                                        <use href="#ic-star-fill" />
-                                    </svg>4.9</div>
+                                <div class="score-badge">
+                                    <svg width="10" height="10"><use href="#ic-star-fill" /></svg>
+                                    4.9
+                                </div>
                                 <div class="dist-badge">0.3 კმ</div>
                             </div>
                         </div>
 
                         <div class="station-card" onclick="openStation(7)">
-                            <div class="station-icon"><svg width="22" height="22">
-                                    <use href="#ic-fuel" />
-                                </svg></div>
+                            <div class="station-icon">
+                                <svg width="22" height="22"><use href="#ic-fuel" /></svg>
+                            </div>
                             <div class="station-info">
                                 <div class="station-name">SOCAR #091 — დიდუბე</div>
                                 <div class="station-addr">მ. კოსტავას ქ. 60</div>
                             </div>
                             <div class="station-right">
-                                <div class="score-badge"><svg width="10" height="10" style="color:#C8F135;">
-                                        <use href="#ic-star-fill" />
-                                    </svg>4.9</div>
+                                <div class="score-badge">
+                                    <svg width="10" height="10"><use href="#ic-star-fill" /></svg>
+                                    4.9
+                                </div>
                                 <div class="dist-badge">2.8 კმ</div>
                             </div>
                         </div>
 
                         <div class="station-card" onclick="openStation(1)">
-                            <div class="station-icon"><svg width="22" height="22">
-                                    <use href="#ic-fuel" />
-                                </svg></div>
+                            <div class="station-icon">
+                                <svg width="22" height="22"><use href="#ic-fuel" /></svg>
+                            </div>
                             <div class="station-info">
                                 <div class="station-name">SOCAR #031 — საბურთალო</div>
                                 <div class="station-addr">ი. ჭავჭავაძის გამზ. 78</div>
                             </div>
                             <div class="station-right">
-                                <div class="score-badge"><svg width="10" height="10" style="color:#C8F135;">
-                                        <use href="#ic-star-fill" />
-                                    </svg>4.7</div>
+                                <div class="score-badge">
+                                    <svg width="10" height="10"><use href="#ic-star-fill" /></svg>
+                                    4.7
+                                </div>
                                 <div class="dist-badge">1.1 კმ</div>
                             </div>
                         </div>
 
                         <div class="station-card" onclick="openStation(6)">
-                            <div class="station-icon"><svg width="22" height="22">
-                                    <use href="#ic-fuel" />
-                                </svg></div>
+                            <div class="station-icon">
+                                <svg width="22" height="22"><use href="#ic-fuel" /></svg>
+                            </div>
                             <div class="station-info">
                                 <div class="station-name">SOCAR #083 — ნაძალადევი</div>
                                 <div class="station-addr">ი. გოგებაშვილის ქ. 4</div>
                             </div>
                             <div class="station-right">
-                                <div class="score-badge"><svg width="10" height="10" style="color:#C8F135;">
-                                        <use href="#ic-star-fill" />
-                                    </svg>4.8</div>
+                                <div class="score-badge">
+                                    <svg width="10" height="10"><use href="#ic-star-fill" /></svg>
+                                    4.8
+                                </div>
                                 <div class="dist-badge">3.9 კმ</div>
                             </div>
                         </div>
 
                         <div class="station-card" onclick="openStation(0)">
-                            <div class="station-icon"><svg width="22" height="22">
-                                    <use href="#ic-fuel" />
-                                </svg></div>
+                            <div class="station-icon">
+                                <svg width="22" height="22"><use href="#ic-fuel" /></svg>
+                            </div>
                             <div class="station-info">
                                 <div class="station-name">SOCAR #012 — გლდანი</div>
                                 <div class="station-addr">გლდანი–ნაძალადევის გზ., 1</div>
                             </div>
                             <div class="station-right">
-                                <div class="score-badge"><svg width="10" height="10" style="color:#C8F135;">
-                                        <use href="#ic-star-fill" />
-                                    </svg>4.8</div>
+                                <div class="score-badge">
+                                    <svg width="10" height="10"><use href="#ic-star-fill" /></svg>
+                                    4.8
+                                </div>
                                 <div class="dist-badge">3.4 კმ</div>
                             </div>
                         </div>
 
                         <div class="station-card" onclick="openStation(4)">
-                            <div class="station-icon"><svg width="22" height="22">
-                                    <use href="#ic-fuel" />
-                                </svg></div>
+                            <div class="station-icon">
+                                <svg width="22" height="22"><use href="#ic-fuel" /></svg>
+                            </div>
                             <div class="station-info">
                                 <div class="station-name">SOCAR #064 — ისანი</div>
                                 <div class="station-addr">კახეთის გ/მ. 8</div>
                             </div>
                             <div class="station-right">
-                                <div class="score-badge"><svg width="10" height="10" style="color:#C8F135;">
-                                        <use href="#ic-star-fill" />
-                                    </svg>4.7</div>
+                                <div class="score-badge">
+                                    <svg width="10" height="10"><use href="#ic-star-fill" /></svg>
+                                    4.7
+                                </div>
                                 <div class="dist-badge">5.2 კმ</div>
                             </div>
                         </div>
 
                         <div class="station-card" onclick="openStation(3)">
-                            <div class="station-icon"><svg width="22" height="22">
-                                    <use href="#ic-fuel" />
-                                </svg></div>
+                            <div class="station-icon">
+                                <svg width="22" height="22"><use href="#ic-fuel" /></svg>
+                            </div>
                             <div class="station-info">
                                 <div class="station-name">SOCAR #058 — ვარკეთილი</div>
                                 <div class="station-addr">ვარკეთილის გამზ. 22</div>
                             </div>
                             <div class="station-right">
-                                <div class="score-badge"><svg width="10" height="10" style="color:#C8F135;">
-                                        <use href="#ic-star-fill" />
-                                    </svg>4.6</div>
+                                <div class="score-badge">
+                                    <svg width="10" height="10"><use href="#ic-star-fill" /></svg>
+                                    4.6
+                                </div>
                                 <div class="dist-badge">4.1 კმ</div>
                             </div>
                         </div>
 
                         <div class="station-card" onclick="openStation(5)">
-                            <div class="station-icon"><svg width="22" height="22">
-                                    <use href="#ic-fuel" />
-                                </svg></div>
+                            <div class="station-icon">
+                                <svg width="22" height="22"><use href="#ic-fuel" /></svg>
+                            </div>
                             <div class="station-info">
                                 <div class="station-name">SOCAR #079 — სამგორი</div>
                                 <div class="station-addr">სამგორის ქ. 3</div>
                             </div>
                             <div class="station-right">
-                                <div class="score-badge"><svg width="10" height="10" style="color:#C8F135;">
-                                        <use href="#ic-star-fill" />
-                                    </svg>4.5</div>
+                                <div class="score-badge">
+                                    <svg width="10" height="10"><use href="#ic-star-fill" /></svg>
+                                    4.5
+                                </div>
                                 <div class="dist-badge">6.8 კმ</div>
                             </div>
                         </div>
@@ -972,7 +980,7 @@
                             </div>
                         </div>
 
-                        <div class="section-title" style="margin-bottom:12px;">სათემო ფიდი</div>
+                        <div class="section-title section-title--sm-gap">სათემო ფიდი</div>
 
                         <div class="feed-item">
                             <div class="feed-user">
@@ -982,7 +990,7 @@
                                         ნინო მ.
                                         <span class="feed-badge">
                                             &nbsp;
-                                            <svg width="10" height="10" style="color:#ffd700;vertical-align:middle;">
+                                            <svg width="10" height="10" class="icon-gold">
                                                 <use href="#ic-medal" />
                                             </svg>
                                             Champion
@@ -1023,13 +1031,13 @@
 
                         <div class="feed-item">
                             <div class="feed-user">
-                                <div class="feed-avatar" style="background:#4A9EFF;color:white;">დ</div>
+                                <div class="feed-avatar feed-avatar--alt">დ</div>
                                 <div class="feed-user-info">
                                     <div class="feed-user-name">
                                         დავით კ.
                                         <span class="feed-badge">
                                             &nbsp;
-                                            <svg width="10" height="10" style="color:#c0c0c0;vertical-align:middle;">
+                                            <svg width="10" height="10" class="icon-silver">
                                                 <use href="#ic-medal" />
                                             </svg>
                                             Verified
@@ -1134,7 +1142,7 @@
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <!-- App logic -->
-    <script src="app.js"></script>
+    <script src="src/js/app.js"></script>
 </body>
 
 </html>

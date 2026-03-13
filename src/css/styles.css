@@ -1892,3 +1892,29 @@ body {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
 }
+
+/* ════════════════════════
+   ICON COLOR UTILITIES
+   ════════════════════════ */
+.icon-amber  { color: #fbbf24; }
+.icon-silver { color: #c0c0c0; }
+.icon-gold   { color: #ffd700; }
+.icon-bronze { color: #d4983c; }
+
+/* Level pill color variants */
+.level-pill--bronze { background: rgba(180, 120, 60, 0.12); color: #d4983c; }
+.level-pill--lime   { background: rgba(200, 241, 53, 0.10); color: var(--lime); }
+.level-pill--gold   { background: rgba(255, 215, 0, 0.08);  color: #ffd700; }
+
+/* Alternate feed avatar */
+.feed-avatar--alt { background: var(--blue); color: white; }
+
+/* Splash intro group */
+.splash-intro { margin-bottom: 32px; }
+.splash-intro .splash-sub { margin-top: 6px; }
+
+/* Standalone section title bottom gap */
+.section-title--sm-gap { margin-bottom: 12px; }
+
+/* Feed badge inline icon alignment */
+.feed-badge svg { vertical-align: middle; }
